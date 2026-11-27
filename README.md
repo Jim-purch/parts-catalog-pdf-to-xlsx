@@ -26,14 +26,15 @@ parts-catalog-pdf-to-xlsx/
 ├── tools/
 │   ├── converter_engine.py  # 核心转换引擎
 │   └── gui_tool.py          # GUI 界面
-├── temp/                    # 临时调试文件
+├── requirements.txt         # Python 依赖列表
+├── LICENSE                  # MIT 许可证
 └── README.md
 ```
 
 ## 安装依赖
 
 ```bash
-pip install pymupdf pandas xlsxwriter
+pip install -r requirements.txt
 ```
 
 ## 使用方法
@@ -83,12 +84,17 @@ engine.convert(pdf_files, output_path)
 
 ## 注意事项
 
-- 建议使用结构规范的 PDF 文件，以获得最佳提取效果
+- 建议使用结构规范的网格型 PDF 零件目录，以获得最佳提取效果
+- `tools/converter_engine.py` 中默认的纵向坐标偏移量（`dy`：`15 < dy < 55` 匹配名称、`55 <= dy < 85` 匹配品牌、`85 <= dy < 130` 匹配封装，横向对齐阈值 `abs(wx - ax) < 60`）以及 P/N 正则匹配规则（`is_part_number`，默认识别 7–12 位数字）是针对标准网格型零件目录调优的，可根据不同供应商的版式模板按需调整
 - 图片将保存到输出目录下的"图片"文件夹
 - 转换过程中会跳过背景图、装饰线等非零件图片
 
 ## 项目地址
 
 ```
-git@github.com:Jim-purch/parts-catalog-pdf-to-xlsx.git
+https://github.com/Jim-purch/parts-catalog-pdf-to-xlsx.git
 ```
+
+## 许可证
+
+MIT License
